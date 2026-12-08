@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No Limit Garage — Body, Paint, Carbon & Custom Builds in Dubai</title>
+<meta name="description" content="No Limit Garage, Dubai. Body repair, paint and polish, carbon fibre fabrication, custom body kits, interiors and classic car restoration. Call Ahmed 050 855 5317.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0b; --ink-2:#141414; --paper:#f1eee8; --mute:rgba(241,238,232,.56);
+  --line:rgba(241,238,232,.14); --red:#ff4b1f;
+  --pad:clamp(16px,2.4vw,36px);
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:var(--ink)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.red{color:var(--red)}
+
+/* ---------- LOADER ---------- */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center}
+.loader svg{width:min(260px,60vw);overflow:visible}
+.loader .rpm{position:absolute;bottom:var(--pad);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between}
+.no-js .loader,.reduced .loader{display:none}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);mix-blend-mode:difference;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav-links{display:flex;gap:28px}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+@media (hover:hover){.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}}
+.nav-call{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid currentColor;border-radius:999px}
+.nav-call i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+@media (max-width:760px){.nav-links{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;cursor:crosshair}
+.hero-media,.hero-media video,.lens,.halftone{position:absolute;inset:0;width:100%;height:100%}
+.hero-media{background:#000}
+.hero-media video{object-fit:cover;object-position:50% 45%}
+.base{filter:grayscale(1) contrast(1.3) brightness(.5)}
+.halftone{background:
+  radial-gradient(circle,rgba(0,0,0,.6) 1px,transparent 1.7px) 0 0/4px 4px,
+  repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply}
+.lens{clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));will-change:clip-path}
+.lens video{filter:saturate(1.2) contrast(1.05)}
+.lens-ring{position:absolute;left:0;top:0;width:calc(var(--r,0px)*2);height:calc(var(--r,0px)*2);border:1px solid var(--red);border-radius:50%;transform:translate(calc(var(--px,50vw) - 50%),calc(var(--py,50vh) - 50%));pointer-events:none;will-change:transform}
+.lens-ring span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--red)}
+.hero-ui{position:absolute;inset:0;padding:calc(var(--pad) + 46px) var(--pad) var(--pad);display:grid;grid-template-rows:auto auto 1fr auto;pointer-events:none}
+.hero h1{font-weight:500;font-variation-settings:"wdth" 82;font-size:clamp(84px,19vw,300px);line-height:.8;letter-spacing:-.055em;color:var(--red)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line>span{display:inline-block}
+.hero-rule{height:3px;background:var(--red);width:min(46vw,640px);transform-origin:left;margin-top:6px}
+.hero-meta{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;margin-top:22px;font-size:15px;font-weight:500}
+.hero-meta :nth-child(2){text-align:center}
+.hero-meta :nth-child(3){text-align:right}
+.hero-mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.clock{font-size:clamp(34px,4.4vw,64px);font-weight:400;font-variation-settings:"wdth" 88;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);margin-top:6px}
+.cross{width:clamp(36px,4vw,56px);color:var(--red)}
+.hero-mid .right{text-align:right}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero-bottom .garage{font-weight:500;font-variation-settings:"wdth" 82;font-size:clamp(70px,15vw,240px);line-height:.78;letter-spacing:-.055em;color:var(--red);overflow:hidden;padding-bottom:.05em}
+.hero-bottom .garage span{display:inline-block}
+.hero-bottom .where{display:grid;gap:6px}
+.hero-bottom .where .ar{font-size:18px;font-family:system-ui,sans-serif;text-transform:none;letter-spacing:0}
+@media (max-width:760px){
+  .hero-meta{grid-template-columns:1fr 1fr;font-size:13px}.hero-meta :nth-child(2){display:none}
+  .hero-mid{grid-template-columns:1fr auto}.hero-mid .right{display:none}
+  .hero-bottom{flex-direction:column-reverse;align-items:flex-start}
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--ink)}
+.track{display:flex;width:max-content;will-change:transform}
+.track span{font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(28px,4.4vw,64px);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;padding-right:.5em;display:flex;align-items:center;gap:.5em}
+.track span::after{content:"+";color:var(--red);font-weight:400}
+.track.alt span{-webkit-text-stroke:1px var(--paper);color:transparent}
+
+/* ---------- MANIFESTO ---------- */
+.section{padding:clamp(90px,14vw,190px) var(--pad)}
+.label{display:flex;gap:14px;align-items:center;margin-bottom:36px;color:var(--mute)}
+.label b{color:var(--red);font-weight:500}
+.manifesto{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.statement{font-size:clamp(40px,6.4vw,104px);font-weight:500;font-variation-settings:"wdth" 86;line-height:.95;letter-spacing:-.045em}
+.statement .w{display:inline-block;opacity:.14}
+.no-js .statement .w,.reduced .statement .w{opacity:1}
+.statement em{font-style:normal;color:var(--red)}
+.ar-line{margin-top:28px;font-size:20px;color:var(--mute);direction:rtl;text-align:left}
+.figure{position:relative}
+.figure .frame{overflow:hidden;aspect-ratio:4/5}
+.figure img{width:100%;height:115%;object-fit:cover;object-position:30% 50%}
+.figure figcaption{display:flex;justify-content:space-between;margin-top:12px;color:var(--mute)}
+@media (max-width:900px){.manifesto{grid-template-columns:1fr}}
+
+/* ---------- SERVICES ---------- */
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(30px,5vw,60px)}
+.h2{font-size:clamp(56px,10vw,170px);font-weight:600;font-variation-settings:"wdth" 80;line-height:.82;letter-spacing:-.055em}
+.svc{border-top:1px solid var(--line)}
+.svc-row{position:relative;display:grid;grid-template-columns:70px 1.1fr 1fr;gap:20px;padding:clamp(22px,3vw,38px) 0;border-bottom:1px solid var(--line);align-items:start}
+.svc-row .num{color:var(--red);padding-top:12px}
+.svc-row h3{font-size:clamp(34px,4.8vw,76px);font-weight:600;font-variation-settings:"wdth" 84;letter-spacing:-.045em;line-height:.9;transition:transform .6s var(--ease),color .3s}
+.svc-row ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;padding-top:12px;font-size:16px;color:var(--mute)}
+.svc-row li::before{content:"— ";color:var(--red)}
+.svc-row::before{content:"";position:absolute;inset:0 calc(var(--pad)*-1);background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
+@media (hover:hover){
+  .svc-row:hover::before{transform:scaleY(1)}
+  .svc-row:hover h3{transform:translateX(18px);color:var(--ink)}
+  .svc-row:hover ul,.svc-row:hover .num{color:var(--ink)}
+  .svc-row:hover li::before{color:var(--ink)}
+}
+.svc{position:relative;isolation:isolate}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/5;pointer-events:none;z-index:40;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .3s,transform .5s var(--ease)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.peek img.on{opacity:1}
+@media (hover:none){.peek{display:none}}
+@media (max-width:760px){.svc-row{grid-template-columns:44px 1fr}.svc-row ul{grid-column:2;grid-template-columns:1fr;padding-top:0}}
+
+/* ---------- FILM ---------- */
+.film{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center}
+.film-frame{position:absolute;inset:0;clip-path:inset(18% 30% 18% 30%);will-change:clip-path}
+.film-frame video{width:100%;height:100%;object-fit:cover}
+.film-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 45%)}
+.film-txt{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--pad) + 56px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;z-index:2}
+.film-txt h2{font-size:clamp(48px,8vw,140px);font-weight:600;font-variation-settings:"wdth" 80;line-height:.82;letter-spacing:-.055em}
+.film-txt .mono{color:var(--mute);max-width:28ch;text-align:right}
+.sound{position:absolute;bottom:var(--pad);left:var(--pad);z-index:3;background:none;color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+@media (max-width:760px){.film-txt{flex-direction:column;align-items:flex-start}.film-txt .mono{text-align:left}}
+
+/* ---------- WORK (horizontal) ---------- */
+.work{position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.work-pin{height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vw,40px);padding:calc(var(--pad) + 40px) 0 var(--pad)}
+.work .work-top{display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--pad)}
+.work .label{color:rgba(11,11,11,.55);margin-bottom:14px}
+.work .h2{color:var(--ink)}
+.progress{width:160px;height:2px;background:rgba(11,11,11,.15);position:relative}
+.progress i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+.reel{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--pad);width:max-content;will-change:transform}
+.card{width:clamp(260px,34vw,520px);flex:none}
+.card.wide{width:clamp(300px,50vw,780px)}
+.card .ph{overflow:hidden;height:clamp(300px,52svh,560px);background:#ccc}
+.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s var(--ease)}
+.card video{width:100%;height:100%;object-fit:cover}
+@media (hover:hover){.card:hover img{transform:scale(1.02)}}
+.card .cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;align-items:baseline}
+.card h4{font-size:clamp(20px,1.8vw,28px);font-weight:600;font-variation-settings:"wdth" 88;letter-spacing:-.03em}
+.card .tag{color:rgba(11,11,11,.55);white-space:nowrap}
+@media (max-width:760px){
+  .work-pin{height:auto;padding:90px 0 60px}
+  .reel{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .reel::-webkit-scrollbar{display:none}
+  .card,.card.wide{width:82vw;scroll-snap-align:center}
+  .progress{display:none}
+}
+
+/* ---------- PROCESS ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.step{padding:30px 24px 10px 0;border-right:1px solid var(--line)}
+.step+.step{padding-left:24px}
+.step:last-child{border-right:0}
+.step .n{font-size:clamp(70px,9vw,150px);font-weight:300;font-variation-settings:"wdth" 70;letter-spacing:-.06em;line-height:.9;color:var(--red);font-variant-numeric:tabular-nums}
+.step h3{font-size:26px;font-weight:600;font-variation-settings:"wdth" 90;letter-spacing:-.02em;margin:18px 0 10px}
+.step p{color:var(--mute);font-size:16px;line-height:1.5;max-width:32ch}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.step,.step+.step{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- CONTACT ---------- */
+.contact{position:relative;overflow:hidden;padding-bottom:var(--pad)}
+.big{font-size:clamp(70px,16vw,280px);font-weight:600;font-variation-settings:"wdth" 78;line-height:.8;letter-spacing:-.06em}
+.big .line{display:block;overflow:hidden;padding-bottom:.05em}
+.big .line>span{display:inline-block}
+.big .out{-webkit-text-stroke:2px var(--paper);color:transparent}
+.sticker{position:absolute;right:var(--pad);top:clamp(70px,10vw,150px);width:clamp(120px,15vw,210px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sticker img{width:86%;mix-blend-mode:multiply}
+.sticker-ring{position:absolute;inset:-14%;width:128%;height:128%;color:var(--red)}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(50px,7vw,100px)}
+.phone{position:relative;display:block;border:1px solid var(--line);padding:clamp(22px,2.6vw,36px);overflow:hidden;isolation:isolate}
+.phone::before{content:"";position:absolute;inset:0;background:var(--red);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.phone .who{display:flex;justify-content:space-between;color:var(--mute);transition:color .3s}
+.phone .num{display:block;margin-top:40px;font-size:clamp(34px,4.6vw,72px);font-weight:500;font-variation-settings:"wdth" 84;letter-spacing:-.04em;font-variant-numeric:tabular-nums;transition:color .3s}
+.phone .acts{display:flex;gap:10px;margin-top:22px}
+.phone .acts a{padding:10px 16px;border:1px solid var(--line);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+@media (hover:hover){
+  .phone:hover::before{transform:none}
+  .phone:hover .who,.phone:hover .num{color:var(--ink)}
+  .phone:hover .acts a{border-color:rgba(11,11,11,.35);color:var(--ink)}
+  .phone .acts a:hover{background:var(--ink);color:var(--paper)!important}
+}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.socials a{padding:12px 18px;border:1px solid var(--line);border-radius:999px;transition:border-color .3s,color .3s}
+@media (hover:hover){.socials a:hover{border-color:var(--red);color:var(--red)}}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:80px;margin-top:clamp(60px,8vw,120px);padding-top:20px;border-top:1px solid var(--line);color:var(--mute)}
+@media (max-width:760px){.phones{grid-template-columns:1fr}.sticker{position:relative;right:auto;top:auto;margin:0 0 40px auto}}
+
+/* ---------- LOCATION ---------- */
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,4vw,60px);align-items:end;margin-top:clamp(70px,9vw,140px);padding-top:clamp(30px,4vw,50px);border-top:1px solid var(--line)}
+.coords{display:grid;font-size:clamp(48px,6.4vw,110px);font-weight:500;font-variation-settings:"wdth" 80;letter-spacing:-.05em;line-height:.88;font-variant-numeric:tabular-nums}
+.plus{color:var(--mute);margin-top:18px}
+.loc-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.loc-acts a{padding:14px 20px;border:1px solid var(--line);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.loc-acts a.primary{background:var(--red);border-color:var(--red);color:var(--ink)}
+@media (hover:hover){.loc-acts a:hover{border-color:var(--paper)}.loc-acts a.primary:hover{background:var(--paper);border-color:var(--paper)}}
+.map{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(1.15) brightness(.9)}
+.pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-30px 0 0 -11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,75,31,.6);animation:ping 2s infinite;pointer-events:none}
+@keyframes ping{70%{box-shadow:0 0 0 26px rgba(255,75,31,0)}100%{box-shadow:0 0 0 0 rgba(255,75,31,0)}}
+.map-tag{position:absolute;left:50%;top:50%;transform:translate(18px,-44px);background:var(--red);color:var(--ink);padding:6px 10px;pointer-events:none;white-space:nowrap}
+@media (max-width:900px){.loc{grid-template-columns:1fr}.map{aspect-ratio:4/3}}
+
+/* ---------- WHATSAPP FAB ---------- */
+.fab{position:fixed;right:var(--pad);bottom:var(--pad);z-index:60;width:58px;height:58px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,75,31,.35);transform:scale(0);transition:transform .5s var(--ease)}
+.fab.show{transform:scale(1)}
+.fab svg{width:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('reduced');</script>
+
+<!-- Loader: tachometer -->
+<div class="loader" aria-hidden="true">
+  <svg viewBox="0 0 200 120">
+    <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="rgba(241,238,232,.15)" stroke-width="2"/>
+    <path class="arc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#ff4b1f" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <g stroke="rgba(241,238,232,.5)" stroke-width="1.5">
+      <line x1="20" y1="110" x2="30" y2="110"/><line x1="43" y1="53" x2="50" y2="60"/><line x1="100" y1="30" x2="100" y2="40"/><line x1="157" y1="53" x2="150" y2="60"/><line x1="180" y1="110" x2="170" y2="110"/>
+    </g>
+    <line class="needle" x1="100" y1="110" x2="100" y2="42" stroke="#f1eee8" stroke-width="2" style="transform-origin:100px 110px;transform:rotate(-90deg)"/>
+    <circle cx="100" cy="110" r="5" fill="#ff4b1f"/>
+  </svg>
+  <div class="rpm mono"><span>No Limit — Dubai</span><span><b class="rpmv">0</b> RPM</span></div>
+</div>
+
+<nav class="nav mono">
+  <a href="#top">No Limit</a>
+  <div class="nav-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+  <a class="nav-call" href="tel:+971508555317"><i></i>050 855 5317</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-media">
+    <video class="base hv" src="video/team.mp4#t=4" muted playsinline autoplay loop preload="auto" aria-label="The No Limit team at work on engines, interiors and paint"></video>
+    <div class="halftone"></div>
+    <div class="lens"><video class="hv" src="video/team.mp4#t=4" muted playsinline autoplay loop preload="auto" aria-hidden="true"></video></div>
+    <div class="lens-ring"><span class="mono">Full colour</span></div>
+  </div>
+  <div class="hero-ui">
+    <div>
+      <h1 aria-label="No Limit.">
+        <span class="line"><span>No&nbsp;Limit.</span></span>
+      </h1>
+      <div class="hero-rule"></div>
+    </div>
+    <div class="hero-meta"><span>Body &amp; Paint</span><span>Carbon Fibre</span><span>Custom Builds</span></div>
+    <div class="hero-mid">
+      <div class="clock"><span id="clock">--:--</span><small>Dubai time, right now</small></div>
+      <svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="3"/></svg>
+      <div class="clock right">14<small>services, one roof</small></div>
+    </div>
+    <div class="hero-bottom">
+      <div class="where mono"><span class="ar">نو ليميت جراج</span><span>Dubai — 25.1323° N, 55.2417° E</span><span class="red lens-hint">Move the lens — see it in colour</span></div>
+      <div class="garage"><span>Garage</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track" data-dir="-1"><span>Carbon Fibre</span><span>Body Kits</span><span>Paint &amp; Polish</span><span>Dent Removal</span><span>Wheel Repair</span><span>Star Roof</span><span>Classics</span><span>Carbon Fibre</span><span>Body Kits</span><span>Paint &amp; Polish</span><span>Dent Removal</span><span>Wheel Repair</span><span>Star Roof</span><span>Classics</span></div>
+  <div class="track alt" data-dir="1" style="margin-top:6px"><span>Brakes</span><span>Coolant</span><span>Inspection</span><span>Bumpers</span><span>Headlights</span><span>Rims</span><span>Interiors</span><span>Brakes</span><span>Coolant</span><span>Inspection</span><span>Bumpers</span><span>Headlights</span><span>Rims</span><span>Interiors</span></div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="section">
+  <div class="label mono"><b>(01)</b><span>The garage</span></div>
+  <div class="manifesto">
+    <div>
+      <p class="statement">We love your vehicle as much as <em>you do.</em> Daily drivers, supercars, classics, the weird ones. If it rolls in, it leaves sharper.</p>
+      <p class="ar-line">لكل محبي وعشاق سيارتهم</p>
+    </div>
+    <figure class="figure">
+      <div class="frame"><img src="img/workshop-gtr.jpg" alt="Black Nissan GT-R with the bonnet up on A/C service, a yellow Lamborghini Huracán behind it, graffiti on the workshop wall" loading="lazy"></div>
+      <figcaption class="mono"><span>Bay 02 — GT-R on A/C service</span><span>Dubai</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="padding-top:0">
+  <div class="services-head">
+    <div><div class="label mono"><b>(02)</b><span>Services</span></div><h2 class="h2">What we<br>do best</h2></div>
+    <p class="mono" style="color:var(--mute);max-width:30ch">Hover a line. Everything happens in-house, from oil changes to full custom builds.</p>
+  </div>
+  <div class="svc">
+    <div class="svc-row" data-img="0"><span class="num mono">01</span><h3>Mechanical</h3><ul><li>Maintenance &amp; inspection</li><li>Brake service &amp; repair</li><li>Coolant system repair</li><li>Oil &amp; filter change</li></ul></div>
+    <div class="svc-row" data-img="1"><span class="num mono">02</span><h3>Body &amp; Paint</h3><ul><li>Dent removal</li><li>Body repair</li><li>Bumper repair</li><li>Full respray</li><li>Polishing</li><li>Headlight polishing</li></ul></div>
+    <div class="svc-row" data-img="2"><span class="num mono">03</span><h3>Custom &amp; Carbon</h3><ul><li>Original &amp; custom body kits</li><li>Carbon fibre fabrication</li><li>Custom parts</li><li>Rim paint &amp; wheel repair</li></ul></div>
+    <div class="svc-row" data-img="3"><span class="num mono">04</span><h3>Interiors &amp; Classics</h3><ul><li>Interior repair &amp; mods</li><li>Upholstery, any colour</li><li>Star roof headliners</li><li>Classic car restoration</li></ul></div>
+  </div>
+  <div class="peek" aria-hidden="true">
+    <img src="img/workshop-gtr.jpg" alt=""><img src="img/hero-sls.jpg" alt=""><img src="img/custom-van.jpg" alt=""><img src="img/classic-interior.jpg" alt="">
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="film" aria-label="Video: polishing a classic car at No Limit">
+  <div class="film-frame"><video class="lazyv" data-src="video/polish.mp4" muted playsinline loop preload="none"></video></div>
+  <button class="sound mono" type="button" aria-pressed="false">Sound off</button>
+  <div class="film-txt"><h2>Hands on.<br><span class="red">Every panel.</span></h2><p class="mono">Filmed in our bays. Cut, polish, oil, detail — the work, unfiltered.</p></div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-pin">
+    <div class="work-top">
+      <div><div class="label mono"><b class="red">(03)</b><span>From the bays</span></div><h2 class="h2">Recent<br>work</h2></div>
+      <div class="progress"><i></i></div>
+    </div>
+    <div class="reel">
+      <article class="card wide"><div class="ph"><img src="img/hero-sls.jpg" alt="Mercedes SLS with custom wide body kit and gullwing doors up" loading="lazy"></div><div class="cap"><h4>SLS, wide body</h4><span class="tag mono">Body kit</span></div></article>
+      <article class="card"><div class="ph"><img src="img/custom-van.jpg" alt="Teal Daihatsu Midget II, fully renewed, shown from three angles" loading="lazy"></div><div class="cap"><h4>Daihatsu Midget II</h4><span class="tag mono">Full renew</span></div></article>
+      <article class="card"><div class="ph"><video class="lazyv" data-src="video/midget-interior.mp4" muted playsinline loop preload="none" aria-label="Video walkaround of the Midget II's quilted tan interior"></video></div><div class="cap"><h4>Midget II, inside</h4><span class="tag mono">Interior — video</span></div></article>
+      <article class="card"><div class="ph"><img src="img/classic-interior.jpg" alt="Red classic car interior with chain-link steering wheel and tufted door panels" loading="lazy"></div><div class="cap"><h4>Red on red</h4><span class="tag mono">Interior</span></div></article>
+      <article class="card"><div class="ph"><img src="img/classic-mustang.jpg" alt="Black classic Ford Mustang coupé with chrome bumpers" loading="lazy"></div><div class="cap"><h4>Black Mustang</h4><span class="tag mono">Classics</span></div></article>
+      <article class="card wide"><div class="ph"><img src="img/workshop-gtr.jpg" alt="Nissan GT-R and Lamborghini Huracán inside the workshop" loading="lazy"></div><div class="cap"><h4>GT-R &amp; Huracán</h4><span class="tag mono">Service</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="label mono"><b>(04)</b><span>How it works</span></div>
+  <h2 class="h2" style="margin-bottom:clamp(40px,6vw,80px)">Three steps.<br><span class="red">Zero drama.</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n" data-n="1">01</div><h3>Call or WhatsApp</h3><p>Send a photo of the car and tell us what you want. We'll tell you what it takes.</p></div>
+    <div class="step"><div class="n" data-n="2">02</div><h3>Drop it at the bay</h3><p>Our team inspects it, agrees the work with you, and gets started.</p></div>
+    <div class="step"><div class="n" data-n="3">03</div><h3>Drive out</h3><p>Repaired, resprayed or rebuilt. Same car, no limits.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="sticker" aria-hidden="true">
+    <svg class="sticker-ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="JetBrains Mono" font-size="11" letter-spacing="4" fill="currentColor"><textPath href="#circ">NO LIMIT GARAGE + DUBAI + NO LIMIT GARAGE + DUBAI + </textPath></text></svg>
+    <img src="img/logo.jpg" alt="">
+  </div>
+  <div class="label mono"><b>(05)</b><span>Contact</span></div>
+  <h2 class="big"><span class="line"><span>Push it</span></span><span class="line"><span class="out">past the</span></span><span class="line"><span class="red">limit.</span></span></h2>
+
+  <div class="phones">
+    <div class="phone">
+      <div class="who mono"><span>Ahmed</span><span>Call / WhatsApp</span></div>
+      <a class="num" href="tel:+971508555317">050 855 5317</a>
+      <div class="acts mono"><a href="tel:+971508555317">Call</a><a href="https://wa.me/971508555317" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <div class="phone">
+      <div class="who mono"><span>Jasim</span><span>Call / WhatsApp</span></div>
+      <a class="num" href="tel:+971557015849">055 701 5849</a>
+      <div class="acts mono"><a href="tel:+971557015849">Call</a><a href="https://wa.me/971557015849" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="socials mono">
+    <a href="https://www.instagram.com/nolimitdubai/" target="_blank" rel="noopener">Instagram — @nolimitdubai</a>
+    <a href="https://www.facebook.com/NoLimitDubai" target="_blank" rel="noopener">Facebook — No Limit Dubai</a>
+  </div>
+
+  <div class="loc" id="location">
+    <div class="loc-info">
+      <div class="label mono"><b>(06)</b><span>Find the bay</span></div>
+      <p class="coords"><span>25.1323° N</span><span class="red">55.2417° E</span></p>
+      <p class="mono plus">Plus Code — 46JR+WM7, Dubai</p>
+      <div class="loc-acts mono">
+        <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1322867,55.2416584" target="_blank" rel="noopener">Get directions →</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=25.1322867,55.2416584" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Map showing the No Limit Garage location in Dubai" src="https://maps.google.com/maps?q=25.1322867,55.2416584&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <span class="pin" aria-hidden="true"></span>
+      <span class="map-tag mono" aria-hidden="true">No Limit — here</span>
+    </div>
+  </div>
+
+  <footer class="foot mono"><span>© <span id="yr"></span> No Limit Garage</span><span>Dubai, UAE</span><a href="#top">Back to top ↑</a></footer>
+</section>
+</main>
+
+<a class="fab" href="https://wa.me/971508555317" target="_blank" rel="noopener" aria-label="WhatsApp No Limit Garage">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduced = document.body.classList.contains('reduced');
+  const hoverable = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Dubai clock
+  const clock = document.getElementById('clock');
+  const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'});
+  const tick = () => clock.textContent = fmt.format(new Date());
+  tick(); setInterval(tick, 10000);
+
+  // Hero colour lens
+  const hero = document.querySelector('.hero'), lens = document.querySelector('.lens'), ring = document.querySelector('.lens-ring');
+  let tx = innerWidth*.62, ty = innerHeight*.55, cx = tx, cy = ty, r = 0, tr = 0, t0 = performance.now();
+  const baseR = () => Math.min(innerWidth, innerHeight) * (hoverable ? .17 : .22);
+  if (hoverable) {
+    hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; tr = baseR(); });
+    hero.addEventListener('pointerleave', () => tr = 0);
+    hero.addEventListener('pointerdown', () => tr = baseR()*1.8);
+    hero.addEventListener('pointerup', () => tr = baseR());
+  }
+  const loop = now => {
+    if (!hoverable) { // auto-drift lens on touch screens
+      const t = (now - t0) / 1000;
+      tx = innerWidth*(.5 + .28*Math.sin(t*.5)); ty = innerHeight*(.52 + .14*Math.sin(t*.8));
+    }
+    cx += (tx - cx) * .12; cy += (ty - cy) * .12; r += (tr - r) * .1;
+    lens.style.setProperty('--x', cx+'px'); lens.style.setProperty('--y', cy+'px'); lens.style.setProperty('--r', r+'px');
+    ring.style.setProperty('--px', cx+'px'); ring.style.setProperty('--py', cy+'px'); ring.style.setProperty('--r', r+'px');
+    ring.style.opacity = r > 8 ? 1 : 0;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+
+  if (!hoverable) document.querySelector('.lens-hint').textContent = 'Follow the lens — full colour';
+  // Hero videos: skip the title card at the start, keep the colour lens in sync
+  const [hvA, hvB] = document.querySelectorAll('.hv');
+  const START = 4;
+  hvA.addEventListener('timeupdate', () => {
+    if (hvA.currentTime < START - .5) hvA.currentTime = START;
+    if (Math.abs(hvB.currentTime - hvA.currentTime) > .15) hvB.currentTime = hvA.currentTime;
+  });
+  hvA.addEventListener('ended', () => { hvA.currentTime = START; hvA.play(); });
+  new IntersectionObserver(([e]) => [hvA, hvB].forEach(v => e.isIntersecting ? v.play().catch(()=>{}) : v.pause())).observe(hero);
+
+  // Lazy videos: load and play only while on screen
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause();
+  }), {rootMargin:'200px'});
+  document.querySelectorAll('.lazyv').forEach(v => vio.observe(v));
+
+  // Film sound toggle
+  const snd = document.querySelector('.sound'), filmV = document.querySelector('.film video');
+  snd.addEventListener('click', () => { filmV.muted = !filmV.muted; snd.textContent = filmV.muted ? 'Sound off' : 'Sound on'; snd.setAttribute('aria-pressed', String(!filmV.muted)); });
+
+  // WhatsApp button after hero
+  const fab = document.querySelector('.fab');
+  new IntersectionObserver(([e]) => fab.classList.toggle('show', !e.isIntersecting), {threshold:.2}).observe(hero);
+
+  // Service image peek
+  const peek = document.querySelector('.peek'), peekImgs = peek.querySelectorAll('img');
+  if (hoverable) {
+    let px = 0, py = 0, qx = 0, qy = 0;
+    document.querySelectorAll('.svc-row').forEach(row => {
+      row.addEventListener('pointerenter', () => { peek.classList.add('on'); peekImgs.forEach((im,i) => im.classList.toggle('on', i == row.dataset.img)); });
+      row.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
+    addEventListener('pointermove', e => { px = e.clientX + 170; py = e.clientY; });
+    const follow = () => { qx += (px-qx)*.14; qy += (py-qy)*.14; peek.style.left = qx+'px'; peek.style.top = qy+'px'; requestAnimationFrame(follow); };
+    follow();
+  }
+
+  if (!window.gsap || reduced) { tr = hoverable ? 0 : baseR(); document.querySelector('.loader')?.remove(); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+
+  // Smooth scroll
+  const lenis = window.Lenis ? new Lenis({lerp:.1}) : null;
+  if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0); lenis.stop();
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, {duration:1.4}); } }));
+  }
+
+  // Intro: rev the tacho, then reveal hero
+  const rpm = {v:0}, rpmv = document.querySelector('.rpmv');
+  gsap.set('.hero h1 .line>span, .hero .garage span', {yPercent:110});
+  gsap.set('.hero-rule', {scaleX:0});
+  gsap.set('.hero-meta>*, .hero-mid>*, .where>*', {opacity:0, y:16});
+  gsap.set('.hero-media', {scale:1.15});
+  gsap.timeline()
+    .to('.loader .needle', {rotate:62, duration:.7, ease:'power3.in'})
+    .to('.loader .arc', {strokeDashoffset:.15, duration:.7, ease:'power3.in'}, 0)
+    .to(rpm, {v:7200, duration:.7, ease:'power3.in', onUpdate:() => rpmv.textContent = Math.round(rpm.v/100)*100}, 0)
+    .to('.loader .needle', {rotate:-20, duration:.35, ease:'power2.out'})
+    .to('.loader', {yPercent:-100, duration:.8, ease:'expo.inOut'}, '-=.05')
+    .to('.hero-media', {scale:1, duration:1.6, ease:'expo.out'}, '-=.5')
+    .to('.hero h1 .line>span', {yPercent:0, duration:1.1, ease:'expo.out'}, '<.1')
+    .to('.hero-rule', {scaleX:1, duration:1, ease:'expo.inOut'}, '<.15')
+    .to('.hero .garage span', {yPercent:0, duration:1.1, ease:'expo.out'}, '<.1')
+    .to('.hero-meta>*, .hero-mid>*, .where>*', {opacity:1, y:0, stagger:.05, duration:.8, ease:'power3.out'}, '<.1')
+    .add(() => { document.querySelector('.loader').remove(); lenis?.start(); if (!hoverable) tr = baseR(); else { tx = innerWidth*.62; ty = innerHeight*.5; tr = baseR(); setTimeout(() => { if (!hero.matches(':hover')) tr = 0; }, 1600); } });
+
+  // Cross spins with scroll, hero parallax out
+  gsap.to('.cross', {rotate:180, ease:'none', scrollTrigger:{trigger:hero, start:'top top', end:'bottom top', scrub:true}});
+  gsap.to('.hero-ui', {yPercent:-18, opacity:.2, ease:'none', scrollTrigger:{trigger:hero, start:'top top', end:'bottom top', scrub:true}});
+  gsap.to('.hero-media', {yPercent:14, ease:'none', scrollTrigger:{trigger:hero, start:'top top', end:'bottom top', scrub:true}});
+
+  // Marquee driven by time + scroll velocity
+  document.querySelectorAll('.track').forEach(tr => {
+    const dir = +tr.dataset.dir, half = () => tr.scrollWidth/2; let x = dir > 0 ? -half() : 0, boost = 0;
+    ScrollTrigger.create({onUpdate:s => boost = Math.min(Math.abs(s.getVelocity())/120, 30)});
+    gsap.ticker.add((t, dt) => { boost *= .92; x += dir * (0.06*dt) * (1 + boost); const h = half(); if (x <= -h) x += h; if (x > 0) x -= h; tr.style.transform = `translate3d(${x}px,0,0)`; });
+  });
+
+  // Manifesto word reveal
+  const st = document.querySelector('.statement');
+  st.innerHTML = st.innerHTML.replace(/(<em>.*?<\/em>)|([^\s<>]+)/g, (m, em) => em ? em.replace(/>([^<]+)</, (_, w) => '>' + w.split(' ').map(x => `<span class="w">${x}</span>`).join(' ') + '<') : `<span class="w">${m}</span>`);
+  gsap.to('.statement .w', {opacity:1, stagger:.08, ease:'none', scrollTrigger:{trigger:st, start:'top 80%', end:'bottom 45%', scrub:true}});
+  gsap.fromTo('.figure .frame', {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)', duration:1.4, ease:'expo.inOut', scrollTrigger:{trigger:'.figure', start:'top 80%'}});
+  gsap.fromTo('.figure img', {yPercent:-12}, {yPercent:0, ease:'none', scrollTrigger:{trigger:'.figure', start:'top bottom', end:'bottom top', scrub:true}});
+
+  // Film: the frame opens up to full screen as you scroll
+  gsap.timeline({scrollTrigger:{trigger:'.film', start:'top top', end:'+=120%', pin:true, scrub:.6}})
+    .fromTo('.film-frame', {clipPath:'inset(18% 30% 18% 30%)'}, {clipPath:'inset(0% 0% 0% 0%)', ease:'none'})
+    .from('.film-txt h2', {yPercent:60, opacity:0, ease:'none'}, .4);
+
+  // Headings slide up
+  gsap.utils.toArray('.h2').forEach(h => gsap.from(h, {yPercent:40, opacity:0, duration:1.1, ease:'expo.out', scrollTrigger:{trigger:h, start:'top 88%'}}));
+  gsap.utils.toArray('.svc-row').forEach((r,i) => gsap.from(r.children, {y:40, opacity:0, stagger:.06, duration:.9, ease:'expo.out', scrollTrigger:{trigger:r, start:'top 90%'}}));
+
+  // Horizontal work reel (desktop/tablet)
+  mm.add('(min-width: 761px)', () => {
+    const reel = document.querySelector('.reel');
+    const dist = () => reel.scrollWidth - innerWidth;
+    const tween = gsap.to(reel, {x:() => -dist(), ease:'none', scrollTrigger:{trigger:'.work', start:'top top', end:() => '+=' + dist(), pin:'.work-pin', scrub:.6, invalidateOnRefresh:true,
+      onUpdate:s => gsap.set('.progress i', {scaleX:s.progress})}});
+    gsap.utils.toArray('.card img').forEach(img => gsap.fromTo(img, {xPercent:-6}, {xPercent:6, ease:'none', scrollTrigger:{trigger:img.closest('.card'), containerAnimation:tween, start:'left right', end:'right left', scrub:true}}));
+  });
+
+  // Step counters
+  gsap.utils.toArray('.step').forEach((s, i) => {
+    const n = s.querySelector('.n'), o = {v:0};
+    gsap.from(s, {y:60, opacity:0, duration:1, delay:i*.12, ease:'expo.out', scrollTrigger:{trigger:'.steps', start:'top 85%'}});
+    gsap.to(o, {v:+n.dataset.n, duration:1.2, delay:i*.12, ease:'power2.out', scrollTrigger:{trigger:'.steps', start:'top 85%'}, onUpdate:() => n.textContent = String(Math.round(o.v)).padStart(2,'0')});
+  });
+
+  // Contact
+  gsap.from('.big .line>span', {yPercent:110, stagger:.1, duration:1.2, ease:'expo.out', scrollTrigger:{trigger:'.big', start:'top 85%'}});
+  gsap.to('.sticker-ring', {rotate:360, ease:'none', scrollTrigger:{trigger:'.contact', start:'top bottom', end:'bottom bottom', scrub:true}});
+  gsap.from('.sticker', {scale:0, rotate:-90, duration:1.2, ease:'back.out(1.6)', scrollTrigger:{trigger:'.contact', start:'top 75%'}});
+  gsap.from('.phone', {y:60, opacity:0, stagger:.12, duration:1, ease:'expo.out', scrollTrigger:{trigger:'.phones', start:'top 90%'}});
+  gsap.from('.coords span', {yPercent:60, opacity:0, stagger:.1, duration:1.1, ease:'expo.out', scrollTrigger:{trigger:'.loc', start:'top 85%'}});
+  gsap.fromTo('.map', {clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0% 0)', duration:1.3, ease:'expo.inOut', scrollTrigger:{trigger:'.loc', start:'top 80%'}});
+})();
+</script>
+</body>
+</html>
