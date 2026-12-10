@@ -205,7 +205,32 @@ a{color:inherit;text-decoration:none}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:80px;margin-top:clamp(60px,8vw,120px);padding-top:20px;border-top:1px solid var(--line);color:var(--mute)}
 @media (max-width:760px){.phones{grid-template-columns:1fr}.sticker{position:relative;right:auto;top:auto;margin:0 0 40px auto}}
 
+/* ---------- PROOF ---------- */
+.proof-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.podium .frame{overflow:hidden;aspect-ratio:4/3}
+.podium img{width:100%;height:100%;object-fit:cover}
+.podium figcaption{display:grid;gap:6px;margin-top:16px}
+.podium strong{font-size:clamp(34px,4.4vw,68px);font-weight:600;font-variation-settings:"wdth" 82;letter-spacing:-.045em;line-height:.95}
+.podium figcaption .mono:last-child{color:var(--mute)}
+.score{display:flex;align-items:flex-end;gap:18px}
+.sv{font-size:clamp(110px,14vw,230px);font-weight:300;font-variation-settings:"wdth" 70;letter-spacing:-.07em;line-height:.8;font-variant-numeric:tabular-nums}
+.stars{position:relative;font-size:clamp(20px,2vw,30px);letter-spacing:4px;color:rgba(241,238,232,.18);margin-bottom:12px}
+.stars i{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--red);font-style:normal}
+.rating>.mono{color:var(--mute);margin-top:14px}
+.quotes{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+.quotes li{padding:20px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.quotes q{font-size:clamp(20px,1.8vw,28px);font-weight:500;font-variation-settings:"wdth" 90;letter-spacing:-.02em;line-height:1.15}
+.quotes q::before{content:"“";color:var(--red)}.quotes q::after{content:"”";color:var(--red)}
+.quotes .mono{color:var(--mute)}
+@media (max-width:900px){.proof-grid{grid-template-columns:1fr}}
+
 /* ---------- LOCATION ---------- */
+.hours{display:grid;gap:8px;margin-top:26px;max-width:440px}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.hours dt{color:var(--mute)}
+.open-now{margin-top:16px;display:flex;align-items:center;gap:10px}
+.open-now::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,#777)}
+.open-now.on{--dot:#3ddc84}.open-now.off{--dot:var(--red)}
 .loc{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,4vw,60px);align-items:end;margin-top:clamp(70px,9vw,140px);padding-top:clamp(30px,4vw,50px);border-top:1px solid var(--line)}
 .coords{display:grid;font-size:clamp(48px,6.4vw,110px);font-weight:500;font-variation-settings:"wdth" 80;letter-spacing:-.05em;line-height:.88;font-variant-numeric:tabular-nums}
 .plus{color:var(--mute);margin-top:18px}
@@ -268,12 +293,12 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="hero-meta"><span>Body &amp; Paint</span><span>Carbon Fibre</span><span>Custom Builds</span></div>
     <div class="hero-mid">
-      <div class="clock"><span id="clock">--:--</span><small>Dubai time, right now</small></div>
+      <div class="clock"><span id="clock">--:--</span><small id="status">Dubai time</small></div>
       <svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="3"/></svg>
       <div class="clock right">14<small>services, one roof</small></div>
     </div>
     <div class="hero-bottom">
-      <div class="where mono"><span class="ar">نو ليميت جراج</span><span>Dubai — 25.1323° N, 55.2417° E</span><span class="red lens-hint">Move the lens — see it in colour</span></div>
+      <div class="where mono"><span class="ar">نو ليميت جراج</span><span>Al Quoz, Dubai — 25.1325° N, 55.2407° E</span><span class="red lens-hint">Move the lens — see it in colour</span></div>
       <div class="garage"><span>Garage</span></div>
     </div>
   </div>
@@ -313,7 +338,7 @@ a{color:inherit;text-decoration:none}
     <div class="svc-row" data-img="3"><span class="num mono">04</span><h3>Interiors &amp; Classics</h3><ul><li>Interior repair &amp; mods</li><li>Upholstery, any colour</li><li>Star roof headliners</li><li>Classic car restoration</li></ul></div>
   </div>
   <div class="peek" aria-hidden="true">
-    <img src="img/workshop-gtr.jpg" alt=""><img src="img/hero-sls.jpg" alt=""><img src="img/custom-van.jpg" alt=""><img src="img/classic-interior.jpg" alt="">
+    <img src="img/grey-370z.jpg" alt=""><img src="img/corvette-booth.jpg" alt=""><img src="img/chameleon-350z.jpg" alt=""><img src="img/mg-classic.jpg" alt="">
   </div>
 </section>
 
@@ -333,18 +358,43 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="reel">
       <article class="card wide"><div class="ph"><img src="img/hero-sls.jpg" alt="Mercedes SLS with custom wide body kit and gullwing doors up" loading="lazy"></div><div class="cap"><h4>SLS, wide body</h4><span class="tag mono">Body kit</span></div></article>
+      <article class="card"><div class="ph"><img src="img/chameleon-roadster.jpg" alt="Custom roadster in purple-to-blue chameleon paint with engraved bonnet, on a red carpet at a car show" loading="lazy"></div><div class="cap"><h4>Chameleon roadster</h4><span class="tag mono">Paint &amp; body</span></div></article>
+      <article class="card"><div class="ph"><img src="img/gold-350z.jpg" alt="Gold Nissan 350Z with wide body kit, huge rear wing and airbrushed phoenix" loading="lazy"></div><div class="cap"><h4>Gold 350Z</h4><span class="tag mono">Wide body</span></div></article>
+      <article class="card wide"><div class="ph"><img src="img/corvette-booth.jpg" alt="Classic Corvette freshly sprayed in metallic orange inside the paint booth" loading="lazy"></div><div class="cap"><h4>Corvette C3, fresh coat</h4><span class="tag mono">Paint booth</span></div></article>
       <article class="card"><div class="ph"><img src="img/custom-van.jpg" alt="Teal Daihatsu Midget II, fully renewed, shown from three angles" loading="lazy"></div><div class="cap"><h4>Daihatsu Midget II</h4><span class="tag mono">Full renew</span></div></article>
       <article class="card"><div class="ph"><video class="lazyv" data-src="video/midget-interior.mp4" muted playsinline loop preload="none" aria-label="Video walkaround of the Midget II's quilted tan interior"></video></div><div class="cap"><h4>Midget II, inside</h4><span class="tag mono">Interior — video</span></div></article>
-      <article class="card"><div class="ph"><img src="img/classic-interior.jpg" alt="Red classic car interior with chain-link steering wheel and tufted door panels" loading="lazy"></div><div class="cap"><h4>Red on red</h4><span class="tag mono">Interior</span></div></article>
-      <article class="card"><div class="ph"><img src="img/classic-mustang.jpg" alt="Black classic Ford Mustang coupé with chrome bumpers" loading="lazy"></div><div class="cap"><h4>Black Mustang</h4><span class="tag mono">Classics</span></div></article>
+      <article class="card"><div class="ph"><img src="img/desert-buggy.jpg" alt="Desert buggy with sand paddle tyres and roll cage being built in the workshop" loading="lazy"></div><div class="cap"><h4>Dune buggy build</h4><span class="tag mono">Fabrication</span></div></article>
+      <article class="card wide"><div class="ph"><img src="img/matte-cls.jpg" alt="Matte black Mercedes CLS 63 AMG in the workshop under the No Limit Garage mural" loading="lazy"></div><div class="cap"><h4>CLS 63, matte black</h4><span class="tag mono">Finish</span></div></article>
+      <article class="card"><div class="ph"><img src="img/mg-classic.jpg" alt="Cream MG TD classic roadster with red leather seats and chrome grille" loading="lazy"></div><div class="cap"><h4>MG TD</h4><span class="tag mono">Classics</span></div></article>
+      <article class="card"><div class="ph"><img src="img/chameleon-350z.jpg" alt="Nissan 350Z in green-to-burgundy flip paint with bonnet and doors open at a show" loading="lazy"></div><div class="cap"><h4>350Z, colour flip</h4><span class="tag mono">Custom</span></div></article>
       <article class="card wide"><div class="ph"><img src="img/workshop-gtr.jpg" alt="Nissan GT-R and Lamborghini Huracán inside the workshop" loading="lazy"></div><div class="cap"><h4>GT-R &amp; Huracán</h4><span class="tag mono">Service</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="section proof" id="proof">
+  <div class="label mono"><b>(04)</b><span>Proof</span></div>
+  <div class="proof-grid">
+    <figure class="podium">
+      <div class="frame"><img src="img/show-podium.jpg" alt="Two No Limit custom builds with 1st and 2nd place medals at the Al Wathba Custom Show" loading="lazy"></div>
+      <figcaption><span class="mono red">Al Wathba Custom Show</span><strong>1st &amp; 2nd place.</strong><span class="mono">Two builds, two podium spots.</span></figcaption>
+    </figure>
+    <div class="rating">
+      <div class="score"><span class="sv" data-v="4.6">0.0</span><span class="stars" aria-hidden="true">★★★★★<i style="width:92%">★★★★★</i></span></div>
+      <p class="mono">Google rating — 16 reviews</p>
+      <ul class="quotes">
+        <li><q>Their expertise with classic cars is just amazing.</q><span class="mono">H. AK — Local Guide</span></li>
+        <li><q>Very good mechanic, electric and painting service.</q><span class="mono">Salem M.</span></li>
+        <li><q>Super nice service, really good professional team.</q><span class="mono">Abd A.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- PROCESS -->
 <section class="section" id="process">
-  <div class="label mono"><b>(04)</b><span>How it works</span></div>
+  <div class="label mono"><b>(05)</b><span>How it works</span></div>
   <h2 class="h2" style="margin-bottom:clamp(40px,6vw,80px)">Three steps.<br><span class="red">Zero drama.</span></h2>
   <div class="steps">
     <div class="step"><div class="n" data-n="1">01</div><h3>Call or WhatsApp</h3><p>Send a photo of the car and tell us what you want. We'll tell you what it takes.</p></div>
@@ -359,7 +409,7 @@ a{color:inherit;text-decoration:none}
     <svg class="sticker-ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="JetBrains Mono" font-size="11" letter-spacing="4" fill="currentColor"><textPath href="#circ">NO LIMIT GARAGE + DUBAI + NO LIMIT GARAGE + DUBAI + </textPath></text></svg>
     <img src="img/logo.jpg" alt="">
   </div>
-  <div class="label mono"><b>(05)</b><span>Contact</span></div>
+  <div class="label mono"><b>(06)</b><span>Contact</span></div>
   <h2 class="big"><span class="line"><span>Push it</span></span><span class="line"><span class="out">past the</span></span><span class="line"><span class="red">limit.</span></span></h2>
 
   <div class="phones">
@@ -381,16 +431,21 @@ a{color:inherit;text-decoration:none}
 
   <div class="loc" id="location">
     <div class="loc-info">
-      <div class="label mono"><b>(06)</b><span>Find the bay</span></div>
-      <p class="coords"><span>25.1323° N</span><span class="red">55.2417° E</span></p>
-      <p class="mono plus">Plus Code — 46JR+WM7, Dubai</p>
+      <div class="label mono"><b>(07)</b><span>Find the bay</span></div>
+      <p class="coords"><span>73 12th St</span><span class="red">Al Quoz 2</span></p>
+      <p class="mono plus">Al Quoz Industrial Area 2, Dubai — next to Shaklan 3 Supermarket</p>
+      <dl class="hours mono">
+        <div><dt>Mon — Sat</dt><dd>08:00 – 13:00 · 15:00 – 20:00</dd></div>
+        <div><dt>Sunday</dt><dd>Closed</dd></div>
+      </dl>
+      <p class="open-now mono" id="openNow"></p>
       <div class="loc-acts mono">
-        <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1322867,55.2416584" target="_blank" rel="noopener">Get directions →</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=25.1322867,55.2416584" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1325071,55.2406563" target="_blank" rel="noopener">Get directions →</a>
+        <a href="https://www.google.com/maps/place/No+Limit+Auto+Repair/@25.1325071,55.2406563,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f696ea4e79067:0xfc7652b79bddd060!8m2!3d25.1325071!4d55.2406563" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
     </div>
     <div class="map">
-      <iframe title="Map showing the No Limit Garage location in Dubai" src="https://maps.google.com/maps?q=25.1322867,55.2416584&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe title="Map showing No Limit Garage at 73 12th St, Al Quoz, Dubai" src="https://maps.google.com/maps?q=25.1325071,55.2406563&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <span class="pin" aria-hidden="true"></span>
       <span class="map-tag mono" aria-hidden="true">No Limit — here</span>
     </div>
@@ -416,7 +471,22 @@ a{color:inherit;text-decoration:none}
   // Dubai clock
   const clock = document.getElementById('clock');
   const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'});
-  const tick = () => clock.textContent = fmt.format(new Date());
+  // Open / closed, from the hours on Google Maps (Mon–Sat 8–13 & 15–20, Sun closed), in Dubai time
+  const dxb = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])); return {day:p.weekday, m:+p.hour*60 + +p.minute}; };
+  const openState = () => {
+    const {day, m} = dxb(), sun = day === 'Sun';
+    const open = !sun && ((m >= 480 && m < 780) || (m >= 900 && m < 1200));
+    let next = '';
+    if (!open) next = sun || (day === 'Sat' && m >= 1200) ? 'opens Monday 08:00' : m < 480 ? 'opens 08:00' : m < 900 ? 'back at 15:00' : 'opens tomorrow 08:00';
+    return {open, text: open ? `Open now — closes ${m < 780 ? '13:00' : '20:00'}` : `Closed — ${next}`};
+  };
+  const statusEl = document.getElementById('status'), openEl = document.getElementById('openNow');
+  const tick = () => {
+    clock.textContent = fmt.format(new Date());
+    const s = openState();
+    statusEl.textContent = 'Dubai time — ' + (s.open ? 'we’re open' : 'closed now');
+    openEl.textContent = s.text; openEl.className = 'open-now mono ' + (s.open ? 'on' : 'off');
+  };
   tick(); setInterval(tick, 10000);
 
   // Hero colour lens
@@ -553,6 +623,13 @@ a{color:inherit;text-decoration:none}
     gsap.from(s, {y:60, opacity:0, duration:1, delay:i*.12, ease:'expo.out', scrollTrigger:{trigger:'.steps', start:'top 85%'}});
     gsap.to(o, {v:+n.dataset.n, duration:1.2, delay:i*.12, ease:'power2.out', scrollTrigger:{trigger:'.steps', start:'top 85%'}, onUpdate:() => n.textContent = String(Math.round(o.v)).padStart(2,'0')});
   });
+
+  // Proof: podium reveal, rating counts up, quotes slide in
+  gsap.fromTo('.podium .frame', {clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)', duration:1.4, ease:'expo.inOut', scrollTrigger:{trigger:'.proof', start:'top 75%'}});
+  const sv = document.querySelector('.sv'), so = {v:0};
+  gsap.to(so, {v:4.6, duration:1.6, ease:'power3.out', scrollTrigger:{trigger:'.rating', start:'top 80%'}, onUpdate:() => sv.textContent = so.v.toFixed(1)});
+  gsap.from('.stars i', {width:0, duration:1.6, ease:'power3.out', scrollTrigger:{trigger:'.rating', start:'top 80%'}});
+  gsap.from('.quotes li', {x:40, opacity:0, stagger:.12, duration:1, ease:'expo.out', scrollTrigger:{trigger:'.quotes', start:'top 85%'}});
 
   // Contact
   gsap.from('.big .line>span', {yPercent:110, stagger:.1, duration:1.2, ease:'expo.out', scrollTrigger:{trigger:'.big', start:'top 85%'}});
