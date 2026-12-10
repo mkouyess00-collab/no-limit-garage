@@ -205,6 +205,22 @@ a{color:inherit;text-decoration:none}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:80px;margin-top:clamp(60px,8vw,120px);padding-top:20px;border-top:1px solid var(--line);color:var(--mute)}
 @media (max-width:760px){.phones{grid-template-columns:1fr}.sticker{position:relative;right:auto;top:auto;margin:0 0 40px auto}}
 
+/* ---------- BEFORE / AFTER ---------- */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
+.ba{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink-2);user-select:none;touch-action:pan-y}
+.ba img,.ba-before{position:absolute;inset:0;width:100%;height:100%}
+.ba img{object-fit:cover}
+.ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-before img{filter:saturate(.75)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--red);pointer-events:none}
+.ba-handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-range:focus-visible ~ .ba-handle i,.ba:has(.ba-range:focus-visible) .ba-handle i{outline:2px solid var(--paper);outline-offset:3px}
+.ba-tag{position:absolute;top:14px;padding:6px 10px;background:rgba(11,11,11,.7);pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px;background:var(--red);color:var(--ink)}
+.ba figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:40px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);pointer-events:none}
+@media (max-width:760px){.ba-grid{grid-template-columns:1fr}}
+
 /* ---------- PROOF ---------- */
 .proof-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
 .podium .frame{overflow:hidden;aspect-ratio:4/3}
@@ -295,7 +311,7 @@ a{color:inherit;text-decoration:none}
     <div class="hero-mid">
       <div class="clock"><span id="clock">--:--</span><small id="status">Dubai time</small></div>
       <svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="3"/></svg>
-      <div class="clock right">14<small>services, one roof</small></div>
+      <div class="clock right">19<small>services, one roof</small></div>
     </div>
     <div class="hero-bottom">
       <div class="where mono"><span class="ar">نو ليميت جراج</span><span>Al Quoz, Dubai — 25.1325° N, 55.2407° E</span><span class="red lens-hint">Move the lens — see it in colour</span></div>
@@ -307,7 +323,7 @@ a{color:inherit;text-decoration:none}
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="track" data-dir="-1"><span>Carbon Fibre</span><span>Body Kits</span><span>Paint &amp; Polish</span><span>Dent Removal</span><span>Wheel Repair</span><span>Star Roof</span><span>Classics</span><span>Carbon Fibre</span><span>Body Kits</span><span>Paint &amp; Polish</span><span>Dent Removal</span><span>Wheel Repair</span><span>Star Roof</span><span>Classics</span></div>
-  <div class="track alt" data-dir="1" style="margin-top:6px"><span>Brakes</span><span>Coolant</span><span>Inspection</span><span>Bumpers</span><span>Headlights</span><span>Rims</span><span>Interiors</span><span>Brakes</span><span>Coolant</span><span>Inspection</span><span>Bumpers</span><span>Headlights</span><span>Rims</span><span>Interiors</span></div>
+  <div class="track alt" data-dir="1" style="margin-top:6px"><span>A/C</span><span>Brakes</span><span>Coolant</span><span>Inspection</span><span>Bumpers</span><span>Headlights</span><span>Rims</span><span>Interiors</span><span>Brakes</span><span>Coolant</span><span>Inspection</span><span>Bumpers</span><span>Headlights</span><span>Rims</span><span>Interiors</span></div>
 </div>
 
 <!-- MANIFESTO -->
@@ -332,7 +348,7 @@ a{color:inherit;text-decoration:none}
     <p class="mono" style="color:var(--mute);max-width:30ch">Hover a line. Everything happens in-house, from oil changes to full custom builds.</p>
   </div>
   <div class="svc">
-    <div class="svc-row" data-img="0"><span class="num mono">01</span><h3>Mechanical</h3><ul><li>Maintenance &amp; inspection</li><li>Brake service &amp; repair</li><li>Coolant system repair</li><li>Oil &amp; filter change</li></ul></div>
+    <div class="svc-row" data-img="0"><span class="num mono">01</span><h3>Mechanical</h3><ul><li>Maintenance &amp; inspection</li><li>A/C service &amp; repair</li><li>Brake service &amp; repair</li><li>Coolant system repair</li><li>Oil &amp; filter change</li></ul></div>
     <div class="svc-row" data-img="1"><span class="num mono">02</span><h3>Body &amp; Paint</h3><ul><li>Dent removal</li><li>Body repair</li><li>Bumper repair</li><li>Full respray</li><li>Polishing</li><li>Headlight polishing</li></ul></div>
     <div class="svc-row" data-img="2"><span class="num mono">03</span><h3>Custom &amp; Carbon</h3><ul><li>Original &amp; custom body kits</li><li>Carbon fibre fabrication</li><li>Custom parts</li><li>Rim paint &amp; wheel repair</li></ul></div>
     <div class="svc-row" data-img="3"><span class="num mono">04</span><h3>Interiors &amp; Classics</h3><ul><li>Interior repair &amp; mods</li><li>Upholstery, any colour</li><li>Star roof headliners</li><li>Classic car restoration</li></ul></div>
@@ -363,6 +379,7 @@ a{color:inherit;text-decoration:none}
       <article class="card wide"><div class="ph"><img src="img/corvette-booth.jpg" alt="Classic Corvette freshly sprayed in metallic orange inside the paint booth" loading="lazy"></div><div class="cap"><h4>Corvette C3, fresh coat</h4><span class="tag mono">Paint booth</span></div></article>
       <article class="card"><div class="ph"><img src="img/custom-van.jpg" alt="Teal Daihatsu Midget II, fully renewed, shown from three angles" loading="lazy"></div><div class="cap"><h4>Daihatsu Midget II</h4><span class="tag mono">Full renew</span></div></article>
       <article class="card"><div class="ph"><video class="lazyv" data-src="video/midget-interior.mp4" muted playsinline loop preload="none" aria-label="Video walkaround of the Midget II's quilted tan interior"></video></div><div class="cap"><h4>Midget II, inside</h4><span class="tag mono">Interior — video</span></div></article>
+      <article class="card"><div class="ph"><img src="img/rr-interior.jpg" alt="Range Rover Sport interior retrimmed in orange quilted leather" loading="lazy"></div><div class="cap"><h4>Range Rover, orange</h4><span class="tag mono">Interior</span></div></article>
       <article class="card"><div class="ph"><img src="img/desert-buggy.jpg" alt="Desert buggy with sand paddle tyres and roll cage being built in the workshop" loading="lazy"></div><div class="cap"><h4>Dune buggy build</h4><span class="tag mono">Fabrication</span></div></article>
       <article class="card wide"><div class="ph"><img src="img/matte-cls.jpg" alt="Matte black Mercedes CLS 63 AMG in the workshop under the No Limit Garage mural" loading="lazy"></div><div class="cap"><h4>CLS 63, matte black</h4><span class="tag mono">Finish</span></div></article>
       <article class="card"><div class="ph"><img src="img/mg-classic.jpg" alt="Cream MG TD classic roadster with red leather seats and chrome grille" loading="lazy"></div><div class="cap"><h4>MG TD</h4><span class="tag mono">Classics</span></div></article>
@@ -372,9 +389,33 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
+<!-- BEFORE / AFTER -->
+<section class="section ba-sec" id="before-after">
+  <div class="label mono"><b>(04)</b><span>Before / After</span></div>
+  <h2 class="h2" style="margin-bottom:clamp(36px,5vw,70px)">Drag it.<br><span class="red">See the work.</span></h2>
+  <div class="ba-grid">
+    <figure class="ba" style="--p:50%">
+      <img class="ba-after" src="img/mg-classic.jpg" alt="MG TD after restoration: cream paint, chrome and red leather" loading="lazy">
+      <div class="ba-before"><img src="img/mg-before.jpg" alt="The same MG TD before restoration, rusted and stripped" loading="lazy"></div>
+      <span class="ba-tag mono l">Before</span><span class="ba-tag mono r">After</span>
+      <div class="ba-handle" aria-hidden="true"><i>⟷</i></div>
+      <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after slider for the MG TD restoration">
+      <figcaption class="mono"><span>MG TD</span><span>Full restoration</span></figcaption>
+    </figure>
+    <figure class="ba" style="--p:50%">
+      <img class="ba-after" src="img/corvette-booth.jpg" alt="Corvette C3 after paint, metallic orange in the booth" loading="lazy">
+      <div class="ba-before"><img src="img/corvette-before.jpg" alt="The same Corvette C3 in grey primer, masked up in the paint booth" loading="lazy"></div>
+      <span class="ba-tag mono l">Primer</span><span class="ba-tag mono r">Paint</span>
+      <div class="ba-handle" aria-hidden="true"><i>⟷</i></div>
+      <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after slider for the Corvette respray">
+      <figcaption class="mono"><span>Corvette C3</span><span>Respray</span></figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- PROOF -->
-<section class="section proof" id="proof">
-  <div class="label mono"><b>(04)</b><span>Proof</span></div>
+<section class="section proof" id="proof" style="padding-top:0">
+  <div class="label mono"><b>(05)</b><span>Proof</span></div>
   <div class="proof-grid">
     <figure class="podium">
       <div class="frame"><img src="img/show-podium.jpg" alt="Two No Limit custom builds with 1st and 2nd place medals at the Al Wathba Custom Show" loading="lazy"></div>
@@ -382,7 +423,7 @@ a{color:inherit;text-decoration:none}
     </figure>
     <div class="rating">
       <div class="score"><span class="sv" data-v="4.6">0.0</span><span class="stars" aria-hidden="true">★★★★★<i style="width:92%">★★★★★</i></span></div>
-      <p class="mono">Google rating — 16 reviews</p>
+      <p class="mono">Google rating — 16 reviews · 7.5K+ followers on Instagram</p>
       <ul class="quotes">
         <li><q>Their expertise with classic cars is just amazing.</q><span class="mono">H. AK — Local Guide</span></li>
         <li><q>Very good mechanic, electric and painting service.</q><span class="mono">Salem M.</span></li>
@@ -394,7 +435,7 @@ a{color:inherit;text-decoration:none}
 
 <!-- PROCESS -->
 <section class="section" id="process">
-  <div class="label mono"><b>(05)</b><span>How it works</span></div>
+  <div class="label mono"><b>(06)</b><span>How it works</span></div>
   <h2 class="h2" style="margin-bottom:clamp(40px,6vw,80px)">Three steps.<br><span class="red">Zero drama.</span></h2>
   <div class="steps">
     <div class="step"><div class="n" data-n="1">01</div><h3>Call or WhatsApp</h3><p>Send a photo of the car and tell us what you want. We'll tell you what it takes.</p></div>
@@ -409,7 +450,7 @@ a{color:inherit;text-decoration:none}
     <svg class="sticker-ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="JetBrains Mono" font-size="11" letter-spacing="4" fill="currentColor"><textPath href="#circ">NO LIMIT GARAGE + DUBAI + NO LIMIT GARAGE + DUBAI + </textPath></text></svg>
     <img src="img/logo.jpg" alt="">
   </div>
-  <div class="label mono"><b>(06)</b><span>Contact</span></div>
+  <div class="label mono"><b>(07)</b><span>Contact</span></div>
   <h2 class="big"><span class="line"><span>Push it</span></span><span class="line"><span class="out">past the</span></span><span class="line"><span class="red">limit.</span></span></h2>
 
   <div class="phones">
@@ -431,7 +472,7 @@ a{color:inherit;text-decoration:none}
 
   <div class="loc" id="location">
     <div class="loc-info">
-      <div class="label mono"><b>(07)</b><span>Find the bay</span></div>
+      <div class="label mono"><b>(08)</b><span>Find the bay</span></div>
       <p class="coords"><span>73 12th St</span><span class="red">Al Quoz 2</span></p>
       <p class="mono plus">Al Quoz Industrial Area 2, Dubai — next to Shaklan 3 Supermarket</p>
       <dl class="hours mono">
@@ -534,6 +575,12 @@ a{color:inherit;text-decoration:none}
   const snd = document.querySelector('.sound'), filmV = document.querySelector('.film video');
   snd.addEventListener('click', () => { filmV.muted = !filmV.muted; snd.textContent = filmV.muted ? 'Sound off' : 'Sound on'; snd.setAttribute('aria-pressed', String(!filmV.muted)); });
 
+  // Before / after sliders
+  document.querySelectorAll('.ba').forEach(ba => {
+    const r = ba.querySelector('.ba-range');
+    r.addEventListener('input', () => ba.style.setProperty('--p', r.value + '%'));
+  });
+
   // WhatsApp button after hero
   const fab = document.querySelector('.fab');
   new IntersectionObserver(([e]) => fab.classList.toggle('show', !e.isIntersecting), {threshold:.2}).observe(hero);
@@ -622,6 +669,14 @@ a{color:inherit;text-decoration:none}
     const n = s.querySelector('.n'), o = {v:0};
     gsap.from(s, {y:60, opacity:0, duration:1, delay:i*.12, ease:'expo.out', scrollTrigger:{trigger:'.steps', start:'top 85%'}});
     gsap.to(o, {v:+n.dataset.n, duration:1.2, delay:i*.12, ease:'power2.out', scrollTrigger:{trigger:'.steps', start:'top 85%'}, onUpdate:() => n.textContent = String(Math.round(o.v)).padStart(2,'0')});
+  });
+
+  // Before / after: sweep each slider once when it comes into view, to show it can be dragged
+  gsap.utils.toArray('.ba').forEach((ba, i) => {
+    const r = ba.querySelector('.ba-range'), o = {p:92};
+    gsap.timeline({scrollTrigger:{trigger:ba, start:'top 70%', once:true}, delay:i*.2, onUpdate:() => { ba.style.setProperty('--p', o.p + '%'); r.value = o.p; }})
+      .to(o, {p:12, duration:1.2, ease:'power2.inOut'})
+      .to(o, {p:50, duration:.9, ease:'power2.out'});
   });
 
   // Proof: podium reveal, rating counts up, quotes slide in
